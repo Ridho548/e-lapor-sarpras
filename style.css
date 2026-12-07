@@ -980,3 +980,46 @@ input[readonly] {
   box-shadow: 0 12px 30px rgba(0, 0, 0, 0.5);
   text-align: center;
 }
+
+/* ================= PERBAIKAN PRESISI FILTER JURUSAN & SCROLLBAR ================= */
+.kelas-picker-sheet .modal-top,
+.kelas-picker-sheet .kelas-search-input,
+.kelas-picker-sheet .jurusan-filter-chips {
+  flex-shrink: 0;
+}
+
+.kelas-picker-sheet .jurusan-filter-chips {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 7px;
+  overflow: visible;
+  padding-bottom: 2px;
+  margin-bottom: 14px;
+}
+
+.kelas-picker-sheet .jur-chip {
+  padding: 6px 12px;
+  font-size: 0.76rem;
+  line-height: 1.2;
+}
+
+.kelas-picker-list {
+  min-height: 0;
+  padding-right: 6px;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(139, 92, 246, 0.45) transparent;
+}
+
+.kelas-picker-list::-webkit-scrollbar {
+  width: 6px;
+}
+
+.kelas-picker-list::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.kelas-picker-list::-webkit-scrollbar-thumb {
+  background: rgba(139, 92, 246, 0.45);
+  border-radius: 999px;
+}
