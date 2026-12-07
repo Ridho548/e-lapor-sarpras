@@ -1190,3 +1190,44 @@ if (kelasSearchInput) {
         renderKelasPicker();
     });
 }
+
+// ================= PORTAL ADMIN TERPISAH (OPSI A) & IKON LUCIDE =================
+if (window.lucide) {
+    lucide.createIcons();
+}
+
+const loginScreenEl = document.getElementById("login-screen");
+const btnToAdminPortal = document.getElementById("btn-to-admin-portal");
+const btnToSiswaPortal = document.getElementById("btn-to-siswa-portal");
+const loginPortalBadge = document.getElementById("login-portal-badge");
+const loginTitle = document.getElementById("login-title");
+const loginSubtitle = document.getElementById("login-subtitle");
+const labelPin = document.getElementById("label-pin");
+const hiddenRoleKelasBtn = document.querySelector('.role-btn[data-role="kelas"]');
+const hiddenRoleAdminBtn = document.querySelector('.role-btn[data-role="admin"]');
+
+if (btnToAdminPortal && btnToSiswaPortal) {
+    btnToAdminPortal.addEventListener("click", () => {
+        if (hiddenRoleAdminBtn) hiddenRoleAdminBtn.click();
+        loginScreenEl.classList.add("admin-mode");
+        btnToAdminPortal.style.display = "none";
+        btnToSiswaPortal.style.display = "inline-flex";
+        if (loginPortalBadge) loginPortalBadge.innerHTML = `<i data-lucide="shield-check"></i><span>PORTAL ADMIN SARPRAS</span>`;
+        if (loginTitle) loginTitle.textContent = "Admin Sarpras";
+        if (loginSubtitle) loginSubtitle.textContent = "Kelola laporan kerusakan, peminjaman, & PIN kelas";
+        if (labelPin) labelPin.textContent = "PIN Rahasia Admin";
+        if (window.lucide) lucide.createIcons();
+    });
+
+    btnToSiswaPortal.addEventListener("click", () => {
+        if (hiddenRoleKelasBtn) hiddenRoleKelasBtn.click();
+        loginScreenEl.classList.remove("admin-mode");
+        btnToSiswaPortal.style.display = "none";
+        btnToAdminPortal.style.display = "inline-flex";
+        if (loginPortalBadge) loginPortalBadge.innerHTML = `<i data-lucide="school"></i><span>SMKN 1 DLANGGU</span>`;
+        if (loginTitle) loginTitle.textContent = "E-Lapor Sarpras";
+        if (loginSubtitle) loginSubtitle.textContent = "Pelaporan Fasilitas & Peminjaman Digital Real-Time";
+        if (labelPin) labelPin.textContent = "PIN Privat Kelas";
+        if (window.lucide) lucide.createIcons();
+    });
+}

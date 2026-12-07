@@ -5,28 +5,41 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
     <title>E-Lapor Sarpras - SMKN 1 Dlanggu</title>
-    <link rel="icon"
-        href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🛠️</text></svg>">
+    <link rel="icon" href="logo-smk.png" type="image/png" />
+    <!-- Font Modern: Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <!-- Ikon Vektor Modern: Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
     <link rel="stylesheet" href="style.css" />
     <link rel="manifest" href="manifest.json" />
 </head>
 
 <body>
+    <div class="bg-glow bg-glow-1"></div>
+    <div class="bg-glow bg-glow-2"></div>
+
     <div class="app-container">
 
-        <!-- ================= HALAMAN 1: LOGIN 1 KELAS 1 AKUN ================= -->
+        <!-- ================= HALAMAN 1: LOGIN & PORTAL ADMIN (OPSI A) ================= -->
         <section id="login-screen" class="screen active">
             <div class="login-header">
-                <div class="app-badge">🏫 SMKN 1 DLANGGU</div>
+                <div class="app-badge" id="login-portal-badge">
+                    <i data-lucide="school"></i>
+                    <span>SMKN 1 DLANGGU</span>
+                </div>
                 <div class="logo-circle">
                     <img src="logo-smk.png" alt="Logo SMKN 1 Dlanggu" class="school-logo" />
                 </div>
-                <h1>E-Lapor Sarpras</h1>
-                <p>Pelaporan Fasilitas & Buku Peminjaman Digital Real-Time</p>
+                <h1 id="login-title">E-Lapor Sarpras</h1>
+                <p id="login-subtitle">Pelaporan Fasilitas & Peminjaman Digital Real-Time</p>
             </div>
 
             <form id="login-form" class="card form-card">
-                <div class="role-switch">
+                <!-- Disembunyikan agar tetap sinkron dengan script.js -->
+                <div class="role-switch" style="display: none;">
                     <button type="button" class="role-btn active" data-role="kelas">Perwakilan Kelas</button>
                     <button type="button" class="role-btn" data-role="admin">Admin Sarpras</button>
                 </div>
@@ -39,10 +52,10 @@
 
                         <button type="button" id="btn-open-kelas-picker" class="kelas-trigger-btn">
                             <span class="trigger-left">
-                                <span class="trigger-icon">🏫</span>
+                                <i data-lucide="building-2" class="trigger-icon-svg"></i>
                                 <span id="selected-kelas-label">X RPL 1</span>
                             </span>
-                            <span class="trigger-arrow">▾</span>
+                            <i data-lucide="chevron-down" class="trigger-arrow-svg"></i>
                         </button>
                     </div>
 
@@ -54,6 +67,10 @@
 
                 <!-- Input Khusus Admin Sarpras -->
                 <div id="admin-fields" style="display: none;">
+                    <div class="admin-notice">
+                        <i data-lucide="shield-check"></i>
+                        <span>Mode Khusus Petugas Sarana & Prasarana</span>
+                    </div>
                     <div class="form-group">
                         <label for="input-admin-user">Username Petugas</label>
                         <input type="text" id="input-admin-user" value="admin_sarpras" readonly />
@@ -61,14 +78,30 @@
                 </div>
 
                 <div class="form-group">
-                    <label for="input-pin">PIN Privat Kelas / Petugas</label>
+                    <label for="input-pin" id="label-pin">PIN Privat Kelas</label>
                     <input type="password" id="input-pin" placeholder="Masukkan PIN rahasia akun..." required />
                 </div>
 
                 <p id="login-error" class="error-text"></p>
 
-                <button type="submit" class="btn btn-primary btn-full">Masuk ke Aplikasi ➔</button>
+                <button type="submit" id="btn-login-submit" class="btn btn-primary btn-full">
+                    <span>Masuk ke Aplikasi</span>
+                    <i data-lucide="arrow-right"></i>
+                </button>
             </form>
+
+            <!-- Pintu Masuk Portal Admin Terpisah (Halus di Bawah) -->
+            <div class="portal-switch-wrap">
+                <button type="button" id="btn-to-admin-portal" class="portal-link-btn">
+                    <i data-lucide="shield"></i>
+                    <span>Portal Admin Sarpras</span>
+                </button>
+                <button type="button" id="btn-to-siswa-portal" class="portal-link-btn back-siswa"
+                    style="display: none;">
+                    <i data-lucide="arrow-left"></i>
+                    <span>Kembali ke Login Kelas / Siswa</span>
+                </button>
+            </div>
 
             <p class="footer-note">1 Kelas memiliki 1 PIN privat berbeda untuk menjaga keamanan data.</p>
         </section>
@@ -76,23 +109,24 @@
         <!-- ================= HALAMAN 2: DASHBOARD UTAMA ================= -->
         <section id="main-screen" class="screen">
             <header class="top-bar">
-                <div>
-                    <span class="badge-role" id="header-role-badge">AKUN KELAS</span>
-                    <h2 id="header-user-title">X RPL 1</h2>
-                    <small id="header-user-sub">PJ: Ahmad Fauzi</small>
+                <div class="top-bar-brand">
+                    <img src="logo-smk.png" alt="Logo" class="top-bar-logo" />
+                    <div>
+                        <span class="badge-role" id="header-role-badge">AKUN KELAS</span>
+                        <h2 id="header-user-title">X RPL 1</h2>
+                        <small id="header-user-sub">PJ: Ahmad Fauzi</small>
+                    </div>
                 </div>
-                <button id="btn-logout" class="btn-icon" title="Keluar Akun">Keluar</button>
+                <button id="btn-logout" class="btn-icon" title="Keluar Akun">
+                    <i data-lucide="log-out"></i>
+                    <span>Keluar</span>
+                </button>
             </header>
-
-            <!-- Navigasi Tab Fitur Utama -->
-            <div class="feature-tabs">
-                <button type="button" class="feature-tab active" data-tab="lapor">🛠️ Lapor Fasilitas</button>
-                <button type="button" class="feature-tab" data-tab="pinjam">📦 Peminjaman Barang</button>
-            </div>
 
             <!-- Kolom Pencarian Cepat -->
             <div class="search-box">
-                <input type="text" id="search-input" placeholder="🔍 Cari kelas, ruangan, barang, atau nama siswa..." />
+                <i data-lucide="search" class="search-icon"></i>
+                <input type="text" id="search-input" placeholder="Cari kelas, ruangan, barang, atau nama siswa..." />
             </div>
 
             <!-- ================= PANEL TAB 1: LAPOR FASILITAS ================= -->
@@ -125,7 +159,7 @@
 
                 <!-- Daftar Tiket Laporan -->
                 <div class="feed-header" id="report-feed-header">
-                    <h3>📋 Daftar Laporan Real-Time</h3>
+                    <h3><i data-lucide="clipboard-list"></i> Daftar Laporan Real-Time</h3>
                 </div>
                 <div id="report-list" class="report-list"></div>
             </div>
@@ -135,15 +169,15 @@
                 <div class="stats-grid">
                     <div class="stat-card warning">
                         <span class="stat-num" id="stat-loan-dipinjam">0</span>
-                        <span class="stat-label">Sedang Dipinjam</span>
+                        <span class="stat-label">Dipinjam</span>
                     </div>
                     <div class="stat-card success">
                         <span class="stat-num" id="stat-loan-kembali">0</span>
-                        <span class="stat-label">Dikembalikan</span>
+                        <span class="stat-label">Kembali</span>
                     </div>
                     <div class="stat-card info">
                         <span class="stat-num" id="stat-loan-total">0</span>
-                        <span class="stat-label">Total Transaksi</span>
+                        <span class="stat-label">Total</span>
                     </div>
                 </div>
 
@@ -153,23 +187,35 @@
                 <!-- Filter Status Peminjaman -->
                 <div class="filter-bar" id="loan-filter-bar">
                     <button class="chip loan-chip active" data-loan-status="ALL">Semua</button>
-                    <button class="chip loan-chip" data-loan-status="Dipinjam">🟡 Sedang Dipinjam</button>
-                    <button class="chip loan-chip" data-loan-status="Dikembalikan">🟢 Sudah Dikembalikan</button>
+                    <button class="chip loan-chip" data-loan-status="Dipinjam">Sedang Dipinjam</button>
+                    <button class="chip loan-chip" data-loan-status="Dikembalikan">Sudah Dikembalikan</button>
                 </div>
 
                 <!-- Daftar Buku Peminjaman -->
                 <div class="feed-header" id="loan-feed-header">
-                    <h3>📦 Buku Peminjaman Sarpras</h3>
+                    <h3><i data-lucide="package"></i> Buku Peminjaman Sarpras</h3>
                 </div>
                 <div id="loan-list" class="report-list"></div>
             </div>
+
+            <!-- Navigasi Bawah Melayang (Floating Bottom Bar) -->
+            <nav class="feature-tabs bottom-nav">
+                <button type="button" class="feature-tab active" data-tab="lapor">
+                    <i data-lucide="wrench"></i>
+                    <span>Lapor Fasilitas</span>
+                </button>
+                <button type="button" class="feature-tab" data-tab="pinjam">
+                    <i data-lucide="package-open"></i>
+                    <span>Peminjaman</span>
+                </button>
+            </nav>
         </section>
 
-        <!-- ================= MODAL 1: FORM BUAT LAPORAN (FOTO KAMERA) ================= -->
+        <!-- ================= MODAL 1: FORM BUAT LAPORAN ================= -->
         <div id="form-modal" class="modal-overlay">
             <div class="modal-sheet">
                 <div class="modal-top">
-                    <h3>📸 Laporkan Kerusakan</h3>
+                    <h3><i data-lucide="camera"></i> Laporkan Kerusakan</h3>
                     <button type="button" id="btn-close-form" class="close-circle">✕</button>
                 </div>
 
@@ -177,21 +223,21 @@
                     <div class="form-group">
                         <label for="rep-jenis">Jenis Pengajuan</label>
                         <select id="rep-jenis" required>
-                            <option value="Kerusakan">🛠️ Lapor Kerusakan Fasilitas</option>
-                            <option value="Pemasangan">📌 Bantuan Pemasangan (Kipas / Aksesoris)</option>
+                            <option value="Kerusakan">Lapor Kerusakan Fasilitas</option>
+                            <option value="Pemasangan">Bantuan Pemasangan (Kipas / Aksesoris)</option>
                         </select>
                     </div>
 
                     <div class="form-group">
                         <label for="rep-kategori">Kategori Fasilitas</label>
                         <select id="rep-kategori" required>
-                            <option value="🔌 Proyektor & Kelistrikan">🔌 Proyektor & Kelistrikan</option>
-                            <option value="💻 PC & Jaringan Lab">💻 PC & Jaringan Lab</option>
-                            <option value="🪑 Meja, Kursi & Papan Tulis">🪑 Meja, Kursi & Papan Tulis</option>
-                            <option value="❄️ Pintu, Jendela & AC/Kipas">❄️ Pintu, Jendela & AC/Kipas</option>
-                            <option value="📌 Pemasangan Kipas / Aksesoris Kelas">📌 Pemasangan Kipas / Aksesoris Kelas
+                            <option value="🔌 Proyektor & Kelistrikan">Proyektor & Kelistrikan</option>
+                            <option value="💻 PC & Jaringan Lab">PC & Jaringan Lab</option>
+                            <option value="🪑 Meja, Kursi & Papan Tulis">Meja, Kursi & Papan Tulis</option>
+                            <option value="❄️ Pintu, Jendela & AC/Kipas">Pintu, Jendela & AC/Kipas</option>
+                            <option value="📌 Pemasangan Kipas / Aksesoris Kelas">Pemasangan Kipas / Aksesoris Kelas
                             </option>
-                            <option value="🚰 Kebersihan & Toilet">🚰 Kebersihan & Toilet</option>
+                            <option value="🚰 Kebersihan & Toilet">Kebersihan & Toilet</option>
                         </select>
                     </div>
 
@@ -215,7 +261,7 @@
                         </div>
                     </div>
 
-                    <button type="submit" class="btn btn-primary btn-full">🚀 Kirim Pengajuan Sekarang</button>
+                    <button type="submit" class="btn btn-primary btn-full">Kirim Pengajuan Sekarang</button>
                 </form>
             </div>
         </div>
@@ -224,7 +270,7 @@
         <div id="admin-modal" class="modal-overlay">
             <div class="modal-sheet">
                 <div class="modal-top">
-                    <h3>🛠️ Tindak Lanjut Petugas</h3>
+                    <h3><i data-lucide="wrench"></i> Tindak Lanjut Petugas</h3>
                     <button type="button" id="btn-close-admin" class="close-circle">✕</button>
                 </div>
 
@@ -233,9 +279,9 @@
                     <div class="form-group">
                         <label for="edit-status">Ubah Status Penanganan</label>
                         <select id="edit-status" required>
-                            <option value="Menunggu">🟡 Menunggu Verifikasi</option>
-                            <option value="Diproses">🔵 Sedang Diperbaiki</option>
-                            <option value="Selesai">🟢 Selesai Diperbaiki</option>
+                            <option value="Menunggu">Menunggu Verifikasi</option>
+                            <option value="Diproses">Sedang Diperbaiki</option>
+                            <option value="Selesai">Selesai Diperbaiki</option>
                         </select>
                     </div>
 
@@ -245,16 +291,16 @@
                             placeholder="Contoh: Teknisi sedang menuju kelas untuk mengganti kabel HDMI..."></textarea>
                     </div>
 
-                    <button type="submit" class="btn btn-primary btn-full">💾 Simpan Perubahan Status</button>
+                    <button type="submit" class="btn btn-primary btn-full">Simpan Perubahan Status</button>
                 </form>
             </div>
         </div>
 
-        <!-- ================= MODAL 3: KELOLA PIN PRIVAT KELAS (KHUSUS ADMIN) ================= -->
+        <!-- ================= MODAL 3: KELOLA PIN PRIVAT KELAS ================= -->
         <div id="pin-modal" class="modal-overlay">
             <div class="modal-sheet">
                 <div class="modal-top">
-                    <h3>🔑 Daftar PIN Privat Per Kelas</h3>
+                    <h3><i data-lucide="key-round"></i> Daftar PIN Privat Per Kelas</h3>
                     <button type="button" id="btn-close-pin" class="close-circle">✕</button>
                 </div>
                 <p class="pin-helper-text">
@@ -265,17 +311,17 @@
             </div>
         </div>
 
-        <!-- ================= MODAL 4: FORM PEMINJAMAN BARANG SARPRAS (MULTI-PILIHAN + TTD) ================= -->
+        <!-- ================= MODAL 4: FORM PEMINJAMAN BARANG SARPRAS ================= -->
         <div id="loan-modal" class="modal-overlay">
             <div class="modal-sheet">
                 <div class="modal-top">
-                    <h3>📦 Form Peminjaman Sarpras</h3>
+                    <h3><i data-lucide="package-plus"></i> Form Peminjaman Sarpras</h3>
                     <button type="button" id="btn-close-loan" class="close-circle">✕</button>
                 </div>
 
                 <form id="loan-form">
                     <div class="time-stamp-box">
-                        <small>🕒 Waktu Peminjaman (Hari, Tanggal, Bulan, Tahun & Jam):</small>
+                        <small>Waktu Peminjaman Otomatis:</small>
                         <strong id="loan-borrow-time-display">-</strong>
                     </div>
 
@@ -290,31 +336,31 @@
                     </div>
 
                     <div class="form-group">
-                        <label>Pilih Barang yang Dipinjam (Bisa Centang Lebih dari 1)</label>
+                        <label>Pilih Barang yang Dipinjam (Bisa Lebih dari 1)</label>
                         <div class="item-checklist-grid">
                             <label class="check-card">
                                 <input type="checkbox" class="loan-item-check" value="Proyektor (Include Kabel HDMI)" />
-                                <span>📽️ Proyektor (Include Kabel HDMI)</span>
+                                <span>Proyektor (+ Kabel HDMI)</span>
                             </label>
                             <label class="check-card">
                                 <input type="checkbox" class="loan-item-check" value="Stop Kontak" />
-                                <span>⚡ Stop Kontak / Kabel Roll</span>
+                                <span>Stop Kontak / Kabel Roll</span>
                             </label>
                             <label class="check-card">
                                 <input type="checkbox" class="loan-item-check" value="Kabel HDMI" />
-                                <span>🔌 Kabel HDMI (Tambahan)</span>
+                                <span>Kabel HDMI (Tambahan)</span>
                             </label>
                             <label class="check-card">
                                 <input type="checkbox" class="loan-item-check" value="Bola Voli" />
-                                <span>🏐 Bola Voli</span>
+                                <span>Bola Voli</span>
                             </label>
                             <label class="check-card">
                                 <input type="checkbox" class="loan-item-check" value="Bola Futsal" />
-                                <span>⚽ Bola Futsal</span>
+                                <span>Bola Futsal</span>
                             </label>
                             <label class="check-card">
                                 <input type="checkbox" class="loan-item-check" value="Speaker Portable" />
-                                <span>🔊 Speaker Portable / Mic</span>
+                                <span>Speaker Portable / Mic</span>
                             </label>
                         </div>
                     </div>
@@ -326,7 +372,7 @@
                     </div>
 
                     <div class="combined-preview-box">
-                        <small>📝 Tertulis di Catatan Sarpras:</small>
+                        <small>Tertulis di Catatan Sarpras:</small>
                         <strong id="loan-combined-preview">- Pilih atau ketik barang di atas -</strong>
                     </div>
 
@@ -338,8 +384,8 @@
 
                     <div class="form-group">
                         <div class="sig-label-row">
-                            <label>✍️ Tanda Tangan Siswa Peminjam</label>
-                            <button type="button" id="btn-clear-sig-borrow" class="btn-clear-sig">🔄 Hapus TTD</button>
+                            <label>Tanda Tangan Siswa Peminjam</label>
+                            <button type="button" id="btn-clear-sig-borrow" class="btn-clear-sig">Hapus TTD</button>
                         </div>
                         <div class="sig-canvas-wrap">
                             <canvas id="sig-canvas-borrow" width="380" height="140"></canvas>
@@ -348,7 +394,7 @@
                             mouse.</small>
                     </div>
 
-                    <button type="submit" class="btn btn-primary btn-full">📝 Simpan Catatan Peminjaman</button>
+                    <button type="submit" class="btn btn-primary btn-full">Simpan Catatan Peminjaman</button>
                 </form>
             </div>
         </div>
@@ -357,7 +403,7 @@
         <div id="return-modal" class="modal-overlay">
             <div class="modal-sheet">
                 <div class="modal-top">
-                    <h3>✅ Pengembalian Barang Sarpras</h3>
+                    <h3><i data-lucide="check-circle-2"></i> Pengembalian Barang</h3>
                     <button type="button" id="btn-close-return" class="close-circle">✕</button>
                 </div>
 
@@ -367,7 +413,7 @@
                     <div id="return-item-summary" class="return-summary-box"></div>
 
                     <div class="time-stamp-box">
-                        <small>🕒 Waktu Pengembalian (Hari, Tanggal, Bulan, Tahun & Jam):</small>
+                        <small>Waktu Pengembalian Otomatis:</small>
                         <strong id="loan-return-time-display">-</strong>
                     </div>
 
@@ -384,15 +430,15 @@
                     <div class="form-group">
                         <label for="return-kondisi">Kondisi Barang Saat Dikembalikan</label>
                         <select id="return-kondisi" required>
-                            <option value="Baik & Lengkap">🟢 Baik & Lengkap</option>
-                            <option value="Ada Kendala / Kerusakan Ringan">🟡 Ada Kendala / Kerusakan Ringan</option>
+                            <option value="Baik & Lengkap">Baik & Lengkap</option>
+                            <option value="Ada Kendala / Kerusakan Ringan">Ada Kendala / Kerusakan Ringan</option>
                         </select>
                     </div>
 
                     <div class="form-group">
                         <div class="sig-label-row">
-                            <label>✍️ Tanda Tangan Siswa Pengembali</label>
-                            <button type="button" id="btn-clear-sig-return" class="btn-clear-sig">🔄 Hapus TTD</button>
+                            <label>Tanda Tangan Siswa Pengembali</label>
+                            <button type="button" id="btn-clear-sig-return" class="btn-clear-sig">Hapus TTD</button>
                         </div>
                         <div class="sig-canvas-wrap">
                             <canvas id="sig-canvas-return" width="380" height="140"></canvas>
@@ -400,7 +446,7 @@
                         <small class="sig-hint">Tanda tangan bukti barang telah dikembalikan ke ruang Sarpras.</small>
                     </div>
 
-                    <button type="submit" class="btn btn-primary btn-full">✅ Konfirmasi Pengembalian Barang</button>
+                    <button type="submit" class="btn btn-primary btn-full">Konfirmasi Pengembalian Barang</button>
                 </form>
             </div>
         </div>
@@ -411,22 +457,22 @@
     <div id="kelas-picker-modal" class="modal-overlay kelas-picker-overlay">
         <div class="kelas-picker-sheet">
             <div class="modal-top">
-                <h3>🏫 Pilih Kelas / Lab</h3>
+                <h3><i data-lucide="building-2"></i> Pilih Kelas / Lab</h3>
                 <button type="button" id="btn-close-kelas-picker" class="close-circle">✕</button>
             </div>
 
             <input type="text" id="kelas-search-input" class="kelas-search-input"
-                placeholder="🔍 Ketik kelas/lab (misal: XI RPL 2 atau LAB)..." />
+                placeholder="Ketik kelas/lab (misal: XI RPL 2 atau LAB)..." />
 
             <div class="jurusan-filter-chips" id="picker-jur-filter">
                 <button type="button" class="jur-chip active" data-jur="ALL">Semua</button>
-                <button type="button" class="jur-chip" data-jur="RPL">💻 RPL</button>
-                <button type="button" class="jur-chip" data-jur="TKJ">🌐 TKJ</button>
-                <button type="button" class="jur-chip" data-jur="DKV">🎨 DKV</button>
-                <button type="button" class="jur-chip" data-jur="ANIM">🎬 ANIM</button>
-                <button type="button" class="jur-chip" data-jur="TB">🍲 TB</button>
-                <button type="button" class="jur-chip" data-jur="PHT">🏨 PHT</button>
-                <button type="button" class="jur-chip" data-jur="LAB">🖥️ LAB</button>
+                <button type="button" class="jur-chip" data-jur="RPL">RPL</button>
+                <button type="button" class="jur-chip" data-jur="TKJ">TKJ</button>
+                <button type="button" class="jur-chip" data-jur="DKV">DKV</button>
+                <button type="button" class="jur-chip" data-jur="ANIM">ANIM</button>
+                <button type="button" class="jur-chip" data-jur="TB">TB</button>
+                <button type="button" class="jur-chip" data-jur="PHT">PHT</button>
+                <button type="button" class="jur-chip" data-jur="LAB">LAB</button>
             </div>
 
             <div id="kelas-picker-list" class="kelas-picker-list"></div>
@@ -442,7 +488,7 @@
     <!-- ================= NOTIFIKASI TOAST MELAYANG ================= -->
     <div id="toast-container" class="toast-container"></div>
 
-    <!-- Wajib ada DI ATAS script.js -->
+    <!-- Firebase & Script Utama -->
     <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
     <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
     <script src="script.js"></script>
